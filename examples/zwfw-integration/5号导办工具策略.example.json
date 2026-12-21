@@ -1,0 +1,9 @@
+{
+  "search_handleable": { "enabled": true, "risk": "read" },
+  "get_guide_overview": { "enabled": true, "risk": "read" },
+  "list_materials": { "enabled": true, "risk": "read" },
+  "get_handling_entry": { "enabled": false, "risk": "read" },
+  "get_scene": { "enabled": false, "risk": "read" },
+  "get_item": { "enabled": false, "risk": "read" },
+  "query_ontology_graph": { "enabled": false, "risk": "read" }
+}

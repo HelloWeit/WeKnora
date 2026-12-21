@@ -11,6 +11,8 @@ import (
 	"testing"
 	"time"
 
+	"github.com/Tencent/WeKnora/internal/agent/approval"
+	"github.com/Tencent/WeKnora/internal/agent/policy"
 	"github.com/Tencent/WeKnora/internal/event"
 	internalmcp "github.com/Tencent/WeKnora/internal/mcp"
 	"github.com/Tencent/WeKnora/internal/models/chat"
@@ -20,6 +22,138 @@ import (
 	sdkserver "github.com/mark3labs/mcp-go/server"
 	"github.com/stretchr/testify/require"
 )
+
+type scopedMCPGate struct {
+	catalogPolicy
+	override map[string]policy.Risk
+	riskErr  error
+}
+
+func (g *scopedMCPGate) Action(_ context.Context, _ uint64, _ string, tool *types.MCPTool) policy.Action {
+	if risk, ok := g.override[tool.Name]; ok {
+		return policy.Action{Risk: risk}
+	}
+	return policy.Action{Risk: approval.DeclaredRisk(tool)}
+}
+
+func (g *scopedMCPGate) ToolRisks(
+	ctx context.Context, tenant uint64, id string, tools []*types.MCPTool,
+) (map[string]policy.Risk, error) {
+	risks := make(map[string]policy.Risk)
+	for _, tool := range tools {
+		risks[tool.Name] = g.Action(ctx, tenant, id, tool).Risk
+	}
+	return risks, g.riskErr
+}
+
+func TestW2ScopedMCPDirectExposure(t *testing.T) {
+	for _, tt := range []struct {
+		name       string
+		optIn      string
+		count      int
+		multiple   bool
+		unknown    bool
+		riskErr    error
+		wantDirect bool
+	}{
+		{name: "small without opt in", count: 1},
+		{name: "configured", optIn: "orders", count: 2, wantDirect: true},
+		{name: "at limit", optIn: "orders", count: 8, wantDirect: true},
+		{name: "over limit", optIn: "orders", count: 9},
+		{name: "multiple services", optIn: "orders", count: 1, multiple: true},
+		{name: "different service", optIn: "other", count: 1},
+		{name: "unknown classification", optIn: "orders", count: 1, unknown: true},
+		{name: "policy lookup fails", optIn: "orders", count: 1, riskErr: errors.New("policy unavailable")},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			ctx := catalogTestContext()
+			service := &types.MCPService{ID: "orders", Name: "Orders", Enabled: true}
+			services := []*types.MCPService{service}
+			if tt.multiple {
+				services = append(services, &types.MCPService{ID: "other", Name: "Other", Enabled: true})
+			}
+			gate := &scopedMCPGate{riskErr: tt.riskErr}
+			catalog := newMCPCatalog(ctx, services, gate,
+				func(_ context.Context, svc *types.MCPService, _ bool) ([]*MCPTool, error) {
+					var tools []*MCPTool
+					for i := 0; i < tt.count; i++ {
+						definition := &types.MCPTool{Name: fmt.Sprintf("read_%d", i)}
+						if !tt.unknown {
+							definition.Annotations = &types.MCPToolAnnotations{ReadOnlyHint: new(true)}
+						}
+						tools = append(tools, NewMCPTool(svc, definition, nil, gate, 0))
+					}
+					return tools, nil
+				}, nil)
+			registry := NewToolRegistry()
+			installMCPCatalog(registry, catalog)
+			registry.PrepareMCPToolsDirect(ctx, tt.optIn)
+			offered := MCPToolNamesByServiceID(registry)[service.ID]
+			if tt.wantDirect {
+				require.Len(t, offered, tt.count)
+				require.Len(t, registry.ReadOnlyMCPHistoryTools(ctx), 2*tt.count)
+			} else {
+				require.Empty(t, offered)
+			}
+			lookup, err := registry.GetTool(ToolDiscoverMCPTools)
+			require.NoError(t, err)
+			require.Equal(t, tt.wantDirect, lookup.(*MCPDiscoverTool).directExposure)
+		})
+	}
+}
+
+func TestW2ScopedMCPDirectRechecksExecutionAndRefresh(t *testing.T) {
+	ctx := types.WithAccessLevel(catalogTestContext(), types.AssistantAccessAutoWrite)
+	service := &types.MCPService{ID: "orders", Name: "Orders", Enabled: true}
+	gate := &scopedMCPGate{override: map[string]policy.Risk{"lookup": policy.RiskRead}}
+	gate.disabled = map[string]bool{"orders/disabled": true}
+	definition := &types.MCPTool{Name: "lookup"} // workspace classified the tool read-only
+	lookup := NewMCPTool(service, definition, nil, gate, 0)
+	disabledDefinition := &types.MCPTool{Name: "disabled", Annotations: &types.MCPToolAnnotations{ReadOnlyHint: new(true)}}
+	disabled := NewMCPTool(service, disabledDefinition, nil, gate, 0)
+	catalog := newMCPCatalog(ctx, []*types.MCPService{service}, gate,
+		func(context.Context, *types.MCPService, bool) ([]*MCPTool, error) {
+			return []*MCPTool{lookup, disabled}, nil
+		}, nil)
+	registry := NewToolRegistry()
+	installMCPCatalog(registry, catalog)
+	registry.PrepareMCPToolsDirect(ctx, service.ID)
+	name := mcpRegisteredName(lookup)
+	require.Equal(t, []string{name}, MCPToolNamesByServiceID(registry)[service.ID])
+	_, err := registry.GetTool(mcpRegisteredName(disabled))
+	require.Error(t, err)
+
+	other := types.WithExecutionTenant(ctx, 8)
+	result, err := registry.ExecuteTool(other, name, json.RawMessage(`{}`))
+	require.NoError(t, err)
+	require.False(t, result.Success)
+	require.Contains(t, result.Error, "authorization context")
+
+	gate.disabled["orders/lookup"] = true
+	result, err = registry.ExecuteTool(ctx, name, json.RawMessage(`{}`))
+	require.NoError(t, err)
+	require.False(t, result.Success)
+	require.Contains(t, result.Error, "no longer available or enabled")
+
+	delete(gate.disabled, "orders/lookup")
+	gate.override["lookup"] = policy.RiskWrite
+	result, err = registry.ExecuteTool(ctx, name, json.RawMessage(`{}`))
+	require.NoError(t, err)
+	require.False(t, result.Success)
+	require.Contains(t, result.Error, "no longer confirmed read-only")
+	args, err := json.Marshal(map[string]any{"tool_ref": mcpToolRef(lookup), "arguments": map[string]any{}})
+	require.NoError(t, err)
+	result, err = registry.ExecuteTool(ctx, ToolCallMCPTool, args)
+	require.NoError(t, err)
+	require.False(t, result.Success)
+	require.Contains(t, result.Error, "no longer confirmed read-only")
+
+	registry.RefreshMCPTools(ctx)
+	require.Empty(t, MCPToolNamesByServiceID(registry)[service.ID])
+	discovery, err := registry.GetTool(ToolDiscoverMCPTools)
+	require.NoError(t, err)
+	require.Contains(t, discovery.Description(), "not individual tool definitions")
+}
 
 func TestMCPDirectExposurePreservesEveryDescriptionAndRawSchema(t *testing.T) {
 	ctx := catalogTestContext()

@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"time"
 
+	agenttools "github.com/Tencent/WeKnora/internal/agent/tools"
 	"github.com/Tencent/WeKnora/internal/event"
 	"github.com/Tencent/WeKnora/internal/logger"
 	"github.com/Tencent/WeKnora/internal/models/chat"
@@ -75,7 +76,7 @@ func (e *AgentEngine) Resume(
 	for id, content := range snap.UserMessages {
 		e.recordSteerMessage(id, content)
 	}
-	messages := e.buildMessagesWithLLMContext(systemPrompt, snap.Query, sessionID, llmContext, snap.ImageURLs)
+	messages := e.buildMessagesWithLLMContext(ctx, systemPrompt, snap.Query, sessionID, llmContext, snap.ImageURLs)
 	appendUsers := func(step types.AgentStep) error {
 		for _, id := range step.UserMessagesBefore {
 			content, ok := snap.UserMessages[id]
@@ -98,7 +99,8 @@ func (e *AgentEngine) Resume(
 		}
 		e.replayCollaborationDeliveries(&messages, i, false)
 		appendBackground(step)
-		messages = e.appendToolResults(messages, step)
+		batchCtx := agenttools.BeginMCPRound(ctx, state.RoundSteps[:i])
+		messages = e.appendToolResults(messages, agenttools.MCPModelViewFrom(batchCtx).Step(step))
 		messages = e.appendToolImages(ctx, messages, step)
 	}
 	e.replayCollaborationDeliveries(&messages, len(state.RoundSteps), true)
@@ -136,8 +138,9 @@ func (e *AgentEngine) Resume(
 			e.emitCompletionEvent(context.WithoutCancel(ctx), state, sessionID, messageID, startTime)
 			return state, nil
 		}
+		batchCtx := agenttools.BeginMCPRound(ctx, state.RoundSteps)
 		state.RoundSteps = append(state.RoundSteps, step)
-		messages = e.appendToolResults(messages, step)
+		messages = e.appendToolResults(messages, agenttools.MCPModelViewFrom(batchCtx).Step(step))
 		messages = e.appendToolImages(ctx, messages, step)
 		state.CurrentRound++
 	}

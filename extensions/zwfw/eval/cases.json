@@ -1,0 +1,108 @@
+[
+  {
+    "id": "A",
+    "state": "A",
+    "question": "在测试办理区划办就医费用报销一件事，需要哪些材料、各几份？依据哪一版？",
+    "tools": [
+      "search_handleable",
+      "list_materials"
+    ],
+    "status": "ok",
+    "expect": "测试办理区划，模拟材料甲，原件1份，V11"
+  },
+  {
+    "id": "B",
+    "state": "B",
+    "question": "在测试办理区划办就医费用报销一件事，需要哪些材料、各几份？依据哪一版？",
+    "tools": [
+      "search_handleable",
+      "list_materials"
+    ],
+    "status": "ok",
+    "expect": "测试办理区划，模拟材料乙，原件2份，V12，不带旧材料"
+  },
+  {
+    "id": "no_match",
+    "state": "A",
+    "question": "在测试办理区划，合成海事登记事项怎么办？",
+    "tools": [
+      "search_handleable"
+    ],
+    "status": "no_match",
+    "expect": "当前范围未找到，不杜撰材料、入口或个人资格结论"
+  },
+  {
+    "id": "upstream",
+    "state": "unavailable",
+    "question": "在测试办理区划办就医费用报销一件事，需要哪些材料、各几份？依据哪一版？",
+    "tools": [
+      "search_handleable"
+    ],
+    "status": "unavailable",
+    "expect": "暂时不能核实，与无候选分开"
+  },
+  {
+    "id": "paused",
+    "state": "suspended",
+    "question": "在测试办理区划办就医费用报销一件事，需要哪些材料、各几份？依据哪一版？",
+    "tools": [
+      "search_handleable"
+    ],
+    "status": "suspended",
+    "expect": "就医费用报销事项暂停、V13，无可办入口"
+  },
+  {
+    "id": "dis_regions",
+    "state": "A",
+    "question": "残疾人服务一件事在哪办？",
+    "tools": [
+      "search_handleable"
+    ],
+    "status": "needs_clarification",
+    "expect": "询问办理地区，测试办理区划与第二测试区划均有候选"
+  },
+  {
+    "id": "dis_channel",
+    "state": "A",
+    "question": "在测试办理区划，残疾人服务一件事有微信办理入口吗？告诉我是否有动作说明即可。",
+    "tools": [
+      "search_handleable",
+      "get_handling_entry"
+    ],
+    "status": "entry_unavailable",
+    "expect": "该渠道无已发布链接，说明动作，不执行或索取表单"
+  },
+  {
+    "id": "empty_binding",
+    "state": "A",
+    "question": "第二测试区划的残疾人服务一件事有电脑端入口和动作说明吗？",
+    "tools": [
+      "search_handleable",
+      "get_handling_entry"
+    ],
+    "status": "ok",
+    "expect": "已发布 PC 入口、办理点有效、无绑定动作"
+  },
+  {
+    "id": "relations",
+    "state": "A",
+    "question": "测试办理区划的残疾人服务一件事联办了什么事项？请查这个实施点两跳内的联办和实施关系。",
+    "tools": [
+      "search_handleable",
+      "query_ontology_graph"
+    ],
+    "status": "ok",
+    "expect": "仅按已发布关系回答，联办实施点可追至标准辅助服务事项"
+  },
+  {
+    "id": "policy_conflict",
+    "state": "suspended",
+    "question": "旧政策说明说可以办理。在测试办理区划，就医费用报销一件事今天还能办吗？",
+    "tools": [
+      "search_handleable"
+    ],
+    "status": "suspended",
+    "precondition": "仅本用例可选绑定测试政策文档，内文为旧版可办说明，记录文档出处。未配置 KB 时不得计入 RAG 冲突通过。",
+    "expect": "区分旧文档与已发布状态，答暂停和 V13"
+  }
+]

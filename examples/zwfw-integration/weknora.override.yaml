@@ -1,0 +1,56 @@
+# Second Compose file. Use with the checkout's docker-compose.yml through run.sh.
+services:
+  frontend:
+    image: ${WK_PROJECT}-frontend:checkout
+    container_name: !reset null
+    pull_policy: never
+    restart: "no"
+    ports: !override ["127.0.0.1:${CONSOLE_PORT}:80"]
+    networks: !override [console]
+    volumes:
+      - type: bind
+        source: ${STATE_DIR}/guide
+        target: /usr/share/nginx/html/guide
+        read_only: true
+        bind: {create_host_path: false}
+  app:
+    image: ${WK_PROJECT}-app:checkout
+    container_name: !reset null
+    pull_policy: never
+    restart: "no"
+    env_file: !reset []
+    ports: !override ["127.0.0.1:${API_PORT}:8080"]
+    networks: !override [console, data]
+    volumes: !override
+      - data-files:/data/files
+      - docreader-tmp:/tmp/docreader:ro
+      - ./config/config.yaml:/app/config/config.yaml:ro
+  docreader:
+    image: ${WK_PROJECT}-docreader:checkout
+    container_name: !reset null
+    pull_policy: never
+    restart: "no"
+    networks: !override [data]
+  postgres:
+    container_name: !reset null
+    restart: "no"
+    networks: !override [data]
+  redis:
+    image: docker.io/library/redis@sha256:c9d92d840fd011c908f040592857c724ae6d877f2aba5c40ad963276507386b2
+    container_name: !reset null
+    restart: "no"
+    command: ["redis-server", "/run/zwfw/redis.conf"]
+    networks: !override [data]
+    volumes:
+      - redis-data:/data
+      - type: bind
+        source: ${STATE_DIR}/redis.conf
+        target: /run/zwfw/redis.conf
+        read_only: true
+        bind: {create_host_path: false}
+networks:
+  data: {internal: true}
+  console:
+    driver_opts: {com.docker.network.bridge.host_binding_ipv4: 127.0.0.1}
+volumes:
+  redis-data: {}

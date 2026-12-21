@@ -11,6 +11,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/Tencent/WeKnora/internal/agent/policy"
 	"github.com/Tencent/WeKnora/internal/models/chat"
 	"github.com/Tencent/WeKnora/internal/types"
 )
@@ -18,6 +19,7 @@ import (
 const (
 	mcpStartupGrace       = time.Second
 	mcpCatalogLoadTimeout = 30 * time.Second
+	mcpDirectToolLimit    = 8
 )
 
 // MCPRegisteredTool is a model-visible definition bound to one authorized
@@ -55,19 +57,7 @@ func (t *MCPRegisteredTool) Execute(ctx context.Context, args json.RawMessage) (
 		}
 		// Use the latest service configuration, retaining the advertised name for
 		// approval/audit records. The registry already validated this exact schema.
-		target := NewMCPTool(
-			current.service,
-			current.mcpTool,
-			current.mcpManager,
-			current.gate,
-			current.authWaitTimeoutSeconds,
-		)
-		target.registeredName = t.Name()
-		target.serverInstructions = current.serverInstructions
-		target.serverVersion = current.serverVersion
-		target.savedAt = current.savedAt
-		target.revalidate = current.revalidate
-		return target.Execute(ctx, args)
+		return current.forRegisteredCall(t.Name(), t.directReadOnly).Execute(ctx, args)
 	}
 	return mcpDiscoveryFailure(
 		fmt.Errorf("MCP tool definition changed or was removed; rediscover before calling"),
@@ -100,11 +90,24 @@ func (r *ToolRegistry) mcpCatalog() *MCPCatalog {
 // describe. This is application-level deferred loading via ordinary functions.
 // Production readers use persisted metadata and perform no upstream discovery.
 func (r *ToolRegistry) PrepareMCPTools(ctx context.Context) {
+	r.mcpDirectService = ""
 	r.prepareMCPToolsWithMode(ctx, mcpStartupGrace, false)
 }
 
-// PrepareMCPToolsDirect is the full-exposure compatibility path.
-func (r *ToolRegistry) PrepareMCPToolsDirect(ctx context.Context) {
+// PrepareMCPToolsDirect reuses full exposure. With an opted-in service ID it
+// only exposes a small, confirmed read-only catalog, otherwise deferring.
+// Existing unscoped callers keep the compatibility behavior.
+func (r *ToolRegistry) PrepareMCPToolsDirect(ctx context.Context, serviceID ...string) {
+	r.mcpDirectService = ""
+	if len(serviceID) != 0 {
+		c := r.mcpCatalog()
+		if len(serviceID) != 1 || serviceID[0] == "" || c == nil ||
+			len(c.servers) != 1 || c.servers[serviceID[0]] == nil {
+			r.PrepareMCPTools(ctx)
+			return
+		}
+		r.mcpDirectService = serviceID[0]
+	}
 	r.prepareMCPTools(ctx, mcpStartupGrace)
 }
 
@@ -119,7 +122,7 @@ func (r *ToolRegistry) prepareMCPToolsWithMode(ctx context.Context, grace time.D
 	}
 	r.mcpPrepared, r.mcpDirect = true, direct
 	discovery := r.tools[ToolDiscoverMCPTools].(*MCPDiscoverTool)
-	discovery.directExposure, discovery.advertiseSources = direct, true
+	discovery.advertiseSources = true
 	c.preloadOnce.Do(func() {
 		c.preloadDone = make(chan struct{})
 		go func() {
@@ -248,6 +251,8 @@ func (r *ToolRegistry) RefreshMCPTools(ctx context.Context) {
 	if c == nil {
 		return
 	}
+	discovery := r.tools[ToolDiscoverMCPTools].(*MCPDiscoverTool)
+	discovery.directExposure = r.mcpDirect && r.mcpDirectService == ""
 	// Keep the proxy executable for history, but do not offer an empty call
 	// surface to the model. Publish it only alongside a usable full definition.
 	r.deferred[ToolCallMCPTool] = true
@@ -284,18 +289,79 @@ func (r *ToolRegistry) RefreshMCPTools(ctx context.Context) {
 		if err != nil {
 			continue
 		}
+		direct := r.mcpDirect
+		if r.mcpDirectService != "" {
+			direct = id == r.mcpDirectService && len(visible) > 0 && len(visible) <= mcpDirectToolLimit &&
+				c.catalogIsReadOnly(ctx, id, cached)
+			discovery.directExposure = direct
+		}
 		for _, tool := range visible {
-			if !r.mcpDirect && !c.advertised(tool) {
+			advertised := c.advertised(tool)
+			if !direct && !advertised {
 				continue
 			}
-			c.rememberAdvertised(tool)
+			// An automatic offer is only current while the opt-in checks pass.
+			// Explicit describe and actual call history can still restore it.
+			if r.mcpDirectService == "" || advertised {
+				c.rememberAdvertised(tool)
+			}
 			bound := NewMCPTool(tool.service, tool.mcpTool, tool.mcpManager, tool.gate, tool.authWaitTimeoutSeconds)
 			bound.registeredName = mcpRegisteredName(tool)
 			bound.serverInstructions = tool.serverInstructions
+			bound.directReadOnly = r.mcpDirectService != "" && direct && !advertised
 			r.RegisterTool(&MCPRegisteredTool{MCPTool: bound, catalog: c, ref: mcpToolRef(tool)})
 			r.deferred[ToolCallMCPTool] = false
 		}
 	}
+}
+
+func (c *MCPCatalog) catalogIsReadOnly(ctx context.Context, id string, tools []*MCPTool) bool {
+	if _, ok := c.gate.(mcpToolRiskReader); !ok {
+		return false
+	}
+	risks, err := c.toolRisks(ctx, id, tools)
+	if err != nil {
+		return false
+	}
+	for _, tool := range tools {
+		if risks[tool.mcpTool.Name] != policy.RiskRead {
+			return false
+		}
+	}
+	return len(tools) > 0
+}
+
+// ReadOnlyMCPHistoryTools returns model names and proxy refs for currently
+// authorized read-only definitions. Replay never probes an external service
+// or guesses whether a historical tool was a read from its name or result.
+func (r *ToolRegistry) ReadOnlyMCPHistoryTools(ctx context.Context) map[string]bool {
+	c := r.mcpCatalog()
+	if c == nil || c.authorize(ctx) != nil {
+		return nil
+	}
+	if _, ok := c.gate.(mcpToolRiskReader); !ok {
+		return nil
+	}
+	byService := make(map[string][]*MCPTool)
+	for _, registered := range r.tools {
+		if tool, ok := registered.(*MCPRegisteredTool); ok {
+			byService[tool.service.ID] = append(byService[tool.service.ID], tool.MCPTool)
+		}
+	}
+	readOnly := make(map[string]bool)
+	for id, definitions := range byService {
+		risks, err := c.toolRisks(ctx, id, definitions)
+		if err != nil {
+			continue
+		}
+		for _, tool := range definitions {
+			if risks[tool.mcpTool.Name] == policy.RiskRead {
+				readOnly[tool.Name()] = true
+				readOnly[mcpToolRef(tool)] = true
+			}
+		}
+	}
+	return readOnly
 }
 
 // MCPExposureSnapshot preserves definitions that were described but have not

@@ -1,0 +1,1393 @@
+{
+  "baseline": "975b10c3df8b99c6ec0917fb034e5d4a6dadec71",
+  "protocol": {
+    "level": "Mock protocol only",
+    "checks": [
+      "handshake",
+      "exact-six",
+      "wrong-bearer",
+      "missing-bearer",
+      "A-material",
+      "B-material",
+      "sceneId-materials",
+      "itemId-materials",
+      "scene-and-actions",
+      "item-detail",
+      "entry",
+      "channel-no-link-actions-still-visible",
+      "directed-graph",
+      "empty-no-match",
+      "two-regions",
+      "active-empty-binding",
+      "schema-denials",
+      "unknown-tool-rejected",
+      "suspended-is-a-business-result",
+      "upstream-error",
+      "correlated-evidence"
+    ],
+    "calls": [
+      {
+        "time": "2026-12-04T10:07:25.659335+00:00",
+        "method": "tools/call",
+        "tool": "search_handleable",
+        "arguments": {
+          "query": "就医费用报销一件事",
+          "regionHint": "测试办理区划"
+        },
+        "sourceId": "w1-synthetic-source",
+        "releaseId": "V11",
+        "status": "ok",
+        "isError": false,
+        "traceId": "771c2a74d4be463e8cf7e93a2755c30f",
+        "candidateIds": [
+          "med-scene-01"
+        ],
+        "scope": {
+          "sourceId": "w1-synthetic-source",
+          "region": "测试办理区划",
+          "channel": null
+        },
+        "sourceRefs": [
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V11",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V11",
+            "objectId": "med-scene",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V11",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V11",
+            "objectId": "med-scene-01",
+            "relationId": null
+          }
+        ]
+      },
+      {
+        "time": "2026-12-04T10:07:25.659838+00:00",
+        "method": "tools/call",
+        "tool": "list_materials",
+        "arguments": {
+          "handlingPointId": "med-scene-01"
+        },
+        "sourceId": "w1-synthetic-source",
+        "releaseId": "V11",
+        "status": "ok",
+        "isError": false,
+        "traceId": "ae10f5dc1b494a2e8377b18dc6438ebc",
+        "materials": [
+          {
+            "name": "模拟材料甲",
+            "copies": {
+              "originalCopies": 1
+            }
+          }
+        ],
+        "scope": {
+          "sourceId": "w1-synthetic-source",
+          "region": null,
+          "channel": null
+        },
+        "sourceRefs": [
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V11",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V11",
+            "objectId": "med-item-01",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V11",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V11",
+            "objectId": "med-item-01-material",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V11",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V11",
+            "objectId": "med-item-01-requirement",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V11",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V11",
+            "objectId": "med-scene-01",
+            "relationId": null
+          }
+        ]
+      },
+      {
+        "time": "2026-12-04T10:07:25.660368+00:00",
+        "method": "tools/call",
+        "tool": "search_handleable",
+        "arguments": {
+          "query": "就医费用报销一件事",
+          "regionHint": "测试办理区划"
+        },
+        "sourceId": "w1-synthetic-source",
+        "releaseId": "V12",
+        "status": "ok",
+        "isError": false,
+        "traceId": "df6f2925b18b4270947bd6e210fcd5f2",
+        "candidateIds": [
+          "med-scene-01"
+        ],
+        "scope": {
+          "sourceId": "w1-synthetic-source",
+          "region": "测试办理区划",
+          "channel": null
+        },
+        "sourceRefs": [
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-scene",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-scene-01",
+            "relationId": null
+          }
+        ]
+      },
+      {
+        "time": "2026-12-04T10:07:25.661132+00:00",
+        "method": "tools/call",
+        "tool": "list_materials",
+        "arguments": {
+          "handlingPointId": "med-scene-01"
+        },
+        "sourceId": "w1-synthetic-source",
+        "releaseId": "V12",
+        "status": "ok",
+        "isError": false,
+        "traceId": "a96c93f115754f97a74d1c696856c103",
+        "materials": [
+          {
+            "name": "模拟材料乙",
+            "copies": {
+              "originalCopies": 2
+            }
+          }
+        ],
+        "scope": {
+          "sourceId": "w1-synthetic-source",
+          "region": null,
+          "channel": null
+        },
+        "sourceRefs": [
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-item-01",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-item-01-material",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-item-01-requirement",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-scene-01",
+            "relationId": null
+          }
+        ]
+      },
+      {
+        "time": "2026-12-04T10:07:25.661576+00:00",
+        "method": "tools/call",
+        "tool": "list_materials",
+        "arguments": {
+          "sceneId": "med-scene",
+          "region": "990101"
+        },
+        "sourceId": "w1-synthetic-source",
+        "releaseId": "V12",
+        "status": "ok",
+        "isError": false,
+        "traceId": "61fa0603c4bc463db83a83e06c8275d8",
+        "materials": [
+          {
+            "name": "模拟材料乙",
+            "copies": {
+              "originalCopies": 2
+            }
+          }
+        ],
+        "scope": {
+          "sourceId": "w1-synthetic-source",
+          "region": "990101",
+          "channel": null
+        },
+        "sourceRefs": [
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-item-01",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-item-01-material",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-item-01-requirement",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-scene",
+            "relationId": null
+          }
+        ]
+      },
+      {
+        "time": "2026-12-04T10:07:25.662051+00:00",
+        "method": "tools/call",
+        "tool": "list_materials",
+        "arguments": {
+          "itemId": "med-item",
+          "region": "990101"
+        },
+        "sourceId": "w1-synthetic-source",
+        "releaseId": "V12",
+        "status": "ok",
+        "isError": false,
+        "traceId": "179dcc59621242bdb124de28c07cc4a1",
+        "materials": [
+          {
+            "name": "模拟材料乙",
+            "copies": {
+              "originalCopies": 2
+            }
+          }
+        ],
+        "scope": {
+          "sourceId": "w1-synthetic-source",
+          "region": "990101",
+          "channel": null
+        },
+        "sourceRefs": [
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-item",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-item-01",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-item-01-material",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-item-01-requirement",
+            "relationId": null
+          }
+        ]
+      },
+      {
+        "time": "2026-12-04T10:07:25.662512+00:00",
+        "method": "tools/call",
+        "tool": "get_scene",
+        "arguments": {
+          "sceneId": "med-scene"
+        },
+        "sourceId": "w1-synthetic-source",
+        "releaseId": "V12",
+        "status": "ok",
+        "isError": false,
+        "traceId": "cbb46b15ff884ed58ac97ea533ddeb0f",
+        "scope": {
+          "sourceId": "w1-synthetic-source",
+          "region": null,
+          "channel": null
+        },
+        "sourceRefs": [
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-item",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-scene",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-scene-01",
+            "relationId": null
+          }
+        ]
+      },
+      {
+        "time": "2026-12-04T10:07:25.662967+00:00",
+        "method": "tools/call",
+        "tool": "get_item",
+        "arguments": {
+          "itemId": "med-item-01"
+        },
+        "sourceId": "w1-synthetic-source",
+        "releaseId": "V12",
+        "status": "ok",
+        "isError": false,
+        "traceId": "29e7fb46ecd64fa98c74a4f8469dbe54",
+        "scope": {
+          "sourceId": "w1-synthetic-source",
+          "region": null,
+          "channel": null
+        },
+        "sourceRefs": [
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-item-01",
+            "relationId": null
+          }
+        ]
+      },
+      {
+        "time": "2026-12-04T10:07:25.663401+00:00",
+        "method": "tools/call",
+        "tool": "get_handling_entry",
+        "arguments": {
+          "handlingPointId": "med-scene-01",
+          "channel": "pc"
+        },
+        "sourceId": "w1-synthetic-source",
+        "releaseId": "V12",
+        "status": "ok",
+        "isError": false,
+        "traceId": "78e242b0899a4b02897eda8197cd7fe3",
+        "scope": {
+          "sourceId": "w1-synthetic-source",
+          "region": null,
+          "channel": "pc"
+        },
+        "sourceRefs": [
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-scene",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-scene-01",
+            "relationId": null
+          }
+        ]
+      },
+      {
+        "time": "2026-12-04T10:07:25.663848+00:00",
+        "method": "tools/call",
+        "tool": "get_handling_entry",
+        "arguments": {
+          "handlingPointId": "med-scene-01",
+          "channel": "wechat"
+        },
+        "sourceId": "w1-synthetic-source",
+        "releaseId": "V12",
+        "status": "entry_unavailable",
+        "isError": false,
+        "traceId": "2b0bab9d6cdd430fabd6b023cd20b8e3",
+        "scope": {
+          "sourceId": "w1-synthetic-source",
+          "region": null,
+          "channel": "wechat"
+        },
+        "sourceRefs": [
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-scene",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-scene-01",
+            "relationId": null
+          }
+        ]
+      },
+      {
+        "time": "2026-12-04T10:07:25.664296+00:00",
+        "method": "tools/call",
+        "tool": "query_ontology_graph",
+        "arguments": {
+          "objectId": "med-scene-01",
+          "depth": 2,
+          "relationTypes": [
+            "joint_item_impl",
+            "implements"
+          ]
+        },
+        "sourceId": "w1-synthetic-source",
+        "releaseId": "V12",
+        "status": "ok",
+        "isError": false,
+        "traceId": "76c3cdbc636d46eaa0d4982be2836a60",
+        "scope": {
+          "sourceId": "w1-synthetic-source",
+          "region": null,
+          "channel": null
+        },
+        "sourceRefs": [
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-item",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-item-01",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": null,
+            "relationId": "med-item-01/implements/med-item"
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-scene-01",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": null,
+            "relationId": "med-scene-01/joint_item_impl/med-item-01"
+          }
+        ]
+      },
+      {
+        "time": "2026-12-04T10:07:25.664788+00:00",
+        "method": "tools/call",
+        "tool": "search_handleable",
+        "arguments": {
+          "query": "[redacted]"
+        },
+        "sourceId": "w1-synthetic-source",
+        "releaseId": "V12",
+        "status": "no_match",
+        "isError": false,
+        "traceId": "bad858d3062547ea85b2ac48d2626c7c",
+        "candidateIds": [],
+        "scope": {
+          "sourceId": "w1-synthetic-source",
+          "region": null,
+          "channel": null
+        },
+        "sourceRefs": []
+      },
+      {
+        "time": "2026-12-04T10:07:25.665185+00:00",
+        "method": "tools/call",
+        "tool": "search_handleable",
+        "arguments": {
+          "query": "残疾人服务一件事"
+        },
+        "sourceId": "w1-synthetic-source",
+        "releaseId": "V12",
+        "status": "needs_clarification",
+        "isError": false,
+        "traceId": "02ae127d27d94207b5dd0d171692cf53",
+        "candidateIds": [
+          "dis-scene-01",
+          "dis-scene-02"
+        ],
+        "scope": {
+          "sourceId": "w1-synthetic-source",
+          "region": null,
+          "channel": null
+        },
+        "sourceRefs": [
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "dis-scene",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "dis-scene-01",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "dis-scene-02",
+            "relationId": null
+          }
+        ]
+      },
+      {
+        "time": "2026-12-04T10:07:25.665639+00:00",
+        "method": "tools/call",
+        "tool": "get_handling_entry",
+        "arguments": {
+          "handlingPointId": "dis-scene-02",
+          "channel": "pc"
+        },
+        "sourceId": "w1-synthetic-source",
+        "releaseId": "V12",
+        "status": "ok",
+        "isError": false,
+        "traceId": "9b9ac7589d01455f80f41bde6ef864cc",
+        "scope": {
+          "sourceId": "w1-synthetic-source",
+          "region": null,
+          "channel": "pc"
+        },
+        "sourceRefs": [
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "dis-scene",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "dis-scene-02",
+            "relationId": null
+          }
+        ]
+      },
+      {
+        "time": "2026-12-04T10:07:25.666037+00:00",
+        "method": "tools/call",
+        "tool": "list_materials",
+        "arguments": {},
+        "sourceId": "w1-synthetic-source",
+        "releaseId": null,
+        "status": "validation_failed",
+        "isError": true,
+        "traceId": "98423594a5054f48a2082645611956a2",
+        "scope": {},
+        "sourceRefs": []
+      },
+      {
+        "time": "2026-12-04T10:07:25.666404+00:00",
+        "method": "tools/call",
+        "tool": "list_materials",
+        "arguments": {},
+        "sourceId": "w1-synthetic-source",
+        "releaseId": null,
+        "status": "validation_failed",
+        "isError": true,
+        "traceId": "525208cc991c47a0bffa4c0f5ea701e8",
+        "scope": {},
+        "sourceRefs": []
+      },
+      {
+        "time": "2026-12-04T10:07:25.666746+00:00",
+        "method": "tools/call",
+        "tool": "query_ontology_graph",
+        "arguments": {},
+        "sourceId": "w1-synthetic-source",
+        "releaseId": null,
+        "status": "validation_failed",
+        "isError": true,
+        "traceId": "72590d8796e14c409b9a2c1352066fec",
+        "scope": {},
+        "sourceRefs": []
+      },
+      {
+        "time": "2026-12-04T10:07:25.667086+00:00",
+        "method": "tools/call",
+        "tool": "search_handleable",
+        "arguments": {},
+        "sourceId": "w1-synthetic-source",
+        "releaseId": null,
+        "status": "validation_failed",
+        "isError": true,
+        "traceId": "6d98aa0def7e4d4b9a0da9dc905fd598",
+        "scope": {},
+        "sourceRefs": []
+      },
+      {
+        "time": "2026-12-04T10:07:25.667861+00:00",
+        "method": "tools/call",
+        "tool": "search_handleable",
+        "arguments": {
+          "query": "就医费用报销一件事"
+        },
+        "sourceId": "w1-synthetic-source",
+        "releaseId": "V13",
+        "status": "suspended",
+        "isError": false,
+        "traceId": "7a349bfab28944a5a73fb9bcd8273413",
+        "candidateIds": [],
+        "scope": {
+          "sourceId": "w1-synthetic-source",
+          "region": null,
+          "channel": null
+        },
+        "sourceRefs": [
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V13",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V13",
+            "objectId": "med-scene",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V13",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V13",
+            "objectId": "med-scene-01",
+            "relationId": null
+          }
+        ]
+      },
+      {
+        "time": "2026-12-04T10:07:25.668250+00:00",
+        "method": "tools/call",
+        "tool": "get_handling_entry",
+        "arguments": {
+          "handlingPointId": "med-scene-01",
+          "channel": "pc"
+        },
+        "sourceId": "w1-synthetic-source",
+        "releaseId": "V13",
+        "status": "suspended",
+        "isError": false,
+        "traceId": "1bf72c8ca12941a69f8ea9a19438927e",
+        "scope": {
+          "sourceId": "w1-synthetic-source",
+          "region": null,
+          "channel": "pc"
+        },
+        "sourceRefs": [
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V13",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V13",
+            "objectId": "med-scene",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V13",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V13",
+            "objectId": "med-scene-01",
+            "relationId": null
+          }
+        ]
+      },
+      {
+        "time": "2026-12-04T10:07:25.668692+00:00",
+        "method": "tools/call",
+        "tool": "search_handleable",
+        "arguments": {
+          "query": "就医"
+        },
+        "sourceId": "w1-synthetic-source",
+        "releaseId": null,
+        "status": "unavailable",
+        "isError": true,
+        "traceId": "10dfa816a0434140a370e76c68023ce1",
+        "scope": {},
+        "sourceRefs": []
+      }
+    ]
+  },
+  "native_client": [
+    {
+      "tool": "search_handleable",
+      "status": "ok",
+      "releaseId": "V11",
+      "traceId": "75435332e19c4f3f98ff7325136e3f25"
+    },
+    {
+      "tool": "list_materials",
+      "status": "ok",
+      "releaseId": "V11",
+      "traceId": "1b2815f09859430cb9a9a53db571da79"
+    },
+    {
+      "tool": "search_handleable",
+      "status": "ok",
+      "releaseId": "V12",
+      "traceId": "372c3976ed8b4f3caab1cbdce9f14e2b"
+    },
+    {
+      "tool": "list_materials",
+      "status": "ok",
+      "releaseId": "V12",
+      "traceId": "aad3400fa32045ba981a7252c4a19d56"
+    },
+    {
+      "tool": "get_scene",
+      "status": "ok",
+      "releaseId": "V12",
+      "traceId": "7a013b6e44024d5693978fc845b0577e"
+    },
+    {
+      "tool": "get_item",
+      "status": "ok",
+      "releaseId": "V12",
+      "traceId": "5827cfee55b14c7e9513016ded3d8829"
+    },
+    {
+      "tool": "get_handling_entry",
+      "status": "entry_unavailable",
+      "releaseId": "V12",
+      "traceId": "beed388c381147d89f28ee8dcd5ccdf6"
+    },
+    {
+      "tool": "query_ontology_graph",
+      "status": "ok",
+      "releaseId": "V12",
+      "traceId": "a8f4b064871a4324b49638cbc46db3a5"
+    },
+    {
+      "tool": "search_handleable",
+      "status": "no_match",
+      "releaseId": "V12",
+      "traceId": "f9935946bcd041919a97191cc995118a"
+    },
+    {
+      "tool": "search_handleable",
+      "status": "suspended",
+      "releaseId": "V13",
+      "traceId": "c5b850485fb14d6a9aadc6760fa4eba8"
+    },
+    {
+      "tool": "search_handleable",
+      "status": "unavailable",
+      "releaseId": null,
+      "traceId": "38e8bdff3e994c0493b826ca91ff9374"
+    }
+  ],
+  "real_weknora_api": {
+    "level": "real WeKnora API + Mock directory",
+    "tenant": 23,
+    "foreign_tenant": 24,
+    "first": {
+      "tenant_id": 23,
+      "mcp_id": "2879d82b-31a4-4819-9517-bed5b1f4e4ab",
+      "mcp": "created",
+      "agent_id": "8de019f3-619b-42cc-bbc6-a4a5fc0b54c0",
+      "agent": "created",
+      "tool_count": 6
+    },
+    "second": {
+      "tenant_id": 23,
+      "mcp_id": "2879d82b-31a4-4819-9517-bed5b1f4e4ab",
+      "mcp": "reused",
+      "agent_id": "8de019f3-619b-42cc-bbc6-a4a5fc0b54c0",
+      "agent": "reused",
+      "tool_count": 6
+    },
+    "counts_mcp_agent": [
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    "preserved": [
+      "service instructions",
+      "agent prompt",
+      "credential presence",
+      "tool approval settings"
+    ],
+    "no_duplicate_on_uncertain_or_collision": true,
+    "http": [
+      {
+        "check": "register synthetic account",
+        "principal": "new synthetic account",
+        "method": "POST",
+        "path": "/auth/register",
+        "status": 201
+      },
+      {
+        "check": "login",
+        "principal": "new synthetic account",
+        "method": "POST",
+        "path": "/auth/login",
+        "status": 200
+      },
+      {
+        "check": "register synthetic account",
+        "principal": "new synthetic account",
+        "method": "POST",
+        "path": "/auth/register",
+        "status": 201
+      },
+      {
+        "check": "login",
+        "principal": "new synthetic account",
+        "method": "POST",
+        "path": "/auth/login",
+        "status": 200
+      },
+      {
+        "check": "register synthetic account",
+        "principal": "new synthetic account",
+        "method": "POST",
+        "path": "/auth/register",
+        "status": 201
+      },
+      {
+        "check": "login",
+        "principal": "new synthetic account",
+        "method": "POST",
+        "path": "/auth/login",
+        "status": 200
+      },
+      {
+        "check": "register synthetic account",
+        "principal": "new synthetic account",
+        "method": "POST",
+        "path": "/auth/register",
+        "status": 201
+      },
+      {
+        "check": "login",
+        "principal": "new synthetic account",
+        "method": "POST",
+        "path": "/auth/login",
+        "status": 200
+      },
+      {
+        "check": "register synthetic account",
+        "principal": "new synthetic account",
+        "method": "POST",
+        "path": "/auth/register",
+        "status": 201
+      },
+      {
+        "check": "login",
+        "principal": "new synthetic account",
+        "method": "POST",
+        "path": "/auth/login",
+        "status": 200
+      },
+      {
+        "check": "create test workspace",
+        "principal": "owner",
+        "method": "POST",
+        "path": "/tenants",
+        "status": 201
+      },
+      {
+        "check": "create second workspace",
+        "principal": "outsider",
+        "method": "POST",
+        "path": "/tenants",
+        "status": 201
+      },
+      {
+        "check": "add test member",
+        "principal": "owner",
+        "method": "POST",
+        "path": "/tenants/23/members",
+        "status": 201
+      },
+      {
+        "check": "add test member",
+        "principal": "owner",
+        "method": "POST",
+        "path": "/tenants/23/members",
+        "status": 201
+      },
+      {
+        "check": "add test member",
+        "principal": "owner",
+        "method": "POST",
+        "path": "/tenants/23/members",
+        "status": 201
+      },
+      {
+        "check": "create scoped test key",
+        "principal": "owner",
+        "method": "POST",
+        "path": "/tenants/23/api-keys",
+        "status": 201
+      },
+      {
+        "check": "create scoped test key",
+        "principal": "owner",
+        "method": "POST",
+        "path": "/tenants/23/api-keys",
+        "status": 201
+      },
+      {
+        "check": "create scoped test key",
+        "principal": "owner",
+        "method": "POST",
+        "path": "/tenants/23/api-keys",
+        "status": 201
+      },
+      {
+        "check": "create scoped test key",
+        "principal": "owner",
+        "method": "POST",
+        "path": "/tenants/23/api-keys",
+        "status": 201
+      },
+      {
+        "check": "resource count",
+        "principal": "admin",
+        "method": "GET",
+        "path": "/mcp-services",
+        "status": 200
+      },
+      {
+        "check": "resource count",
+        "principal": "admin",
+        "method": "GET",
+        "path": "/agents",
+        "status": 200
+      },
+      {
+        "check": "resource count",
+        "principal": "admin",
+        "method": "GET",
+        "path": "/mcp-services",
+        "status": 200
+      },
+      {
+        "check": "resource count",
+        "principal": "admin",
+        "method": "GET",
+        "path": "/agents",
+        "status": 200
+      },
+      {
+        "check": "resource count",
+        "principal": "admin",
+        "method": "GET",
+        "path": "/mcp-services",
+        "status": 200
+      },
+      {
+        "check": "resource count",
+        "principal": "admin",
+        "method": "GET",
+        "path": "/agents",
+        "status": 200
+      },
+      {
+        "check": "JWT reads MCP tools",
+        "principal": "viewer",
+        "method": "GET",
+        "path": "/mcp-services/2879d82b-31a4-4819-9517-bed5b1f4e4ab/tools",
+        "status": 200
+      },
+      {
+        "check": "JWT reads agent",
+        "principal": "viewer",
+        "method": "GET",
+        "path": "/agents/8de019f3-619b-42cc-bbc6-a4a5fc0b54c0",
+        "status": 200
+      },
+      {
+        "check": "JWT tests MCP connection",
+        "principal": "viewer",
+        "method": "POST",
+        "path": "/mcp-services/2879d82b-31a4-4819-9517-bed5b1f4e4ab/test",
+        "status": 403
+      },
+      {
+        "check": "JWT refreshes shared metadata",
+        "principal": "viewer",
+        "method": "POST",
+        "path": "/mcp-services/2879d82b-31a4-4819-9517-bed5b1f4e4ab/metadata/refresh",
+        "status": 403
+      },
+      {
+        "check": "JWT reads MCP tools",
+        "principal": "contributor",
+        "method": "GET",
+        "path": "/mcp-services/2879d82b-31a4-4819-9517-bed5b1f4e4ab/tools",
+        "status": 200
+      },
+      {
+        "check": "JWT reads agent",
+        "principal": "contributor",
+        "method": "GET",
+        "path": "/agents/8de019f3-619b-42cc-bbc6-a4a5fc0b54c0",
+        "status": 200
+      },
+      {
+        "check": "JWT tests MCP connection",
+        "principal": "contributor",
+        "method": "POST",
+        "path": "/mcp-services/2879d82b-31a4-4819-9517-bed5b1f4e4ab/test",
+        "status": 403
+      },
+      {
+        "check": "JWT refreshes shared metadata",
+        "principal": "contributor",
+        "method": "POST",
+        "path": "/mcp-services/2879d82b-31a4-4819-9517-bed5b1f4e4ab/metadata/refresh",
+        "status": 403
+      },
+      {
+        "check": "JWT reads MCP tools",
+        "principal": "admin",
+        "method": "GET",
+        "path": "/mcp-services/2879d82b-31a4-4819-9517-bed5b1f4e4ab/tools",
+        "status": 200
+      },
+      {
+        "check": "JWT reads agent",
+        "principal": "admin",
+        "method": "GET",
+        "path": "/agents/8de019f3-619b-42cc-bbc6-a4a5fc0b54c0",
+        "status": 200
+      },
+      {
+        "check": "JWT tests MCP connection",
+        "principal": "admin",
+        "method": "POST",
+        "path": "/mcp-services/2879d82b-31a4-4819-9517-bed5b1f4e4ab/test",
+        "status": 200
+      },
+      {
+        "check": "JWT refreshes shared metadata",
+        "principal": "admin",
+        "method": "POST",
+        "path": "/mcp-services/2879d82b-31a4-4819-9517-bed5b1f4e4ab/metadata/refresh",
+        "status": 200
+      },
+      {
+        "check": "Viewer cannot create agent",
+        "principal": "viewer",
+        "method": "POST",
+        "path": "/agents",
+        "status": 403
+      },
+      {
+        "check": "Contributor creates agent",
+        "principal": "contributor",
+        "method": "POST",
+        "path": "/agents",
+        "status": 201
+      },
+      {
+        "check": "creator edits own agent",
+        "principal": "contributor",
+        "method": "PATCH",
+        "path": "/agents/82899db5-2a6b-465a-80d5-f2b25e36376b",
+        "status": 200
+      },
+      {
+        "check": "noncreator cannot edit",
+        "principal": "contributor",
+        "method": "PATCH",
+        "path": "/agents/8de019f3-619b-42cc-bbc6-a4a5fc0b54c0",
+        "status": 403
+      },
+      {
+        "check": "Admin edits another creator's agent",
+        "principal": "admin",
+        "method": "PATCH",
+        "path": "/agents/82899db5-2a6b-465a-80d5-f2b25e36376b",
+        "status": 200
+      },
+      {
+        "check": "key lists MCP",
+        "principal": "chat",
+        "method": "GET",
+        "path": "/mcp-services",
+        "status": 403
+      },
+      {
+        "check": "key manages MCP",
+        "principal": "chat",
+        "method": "POST",
+        "path": "/mcp-services/2879d82b-31a4-4819-9517-bed5b1f4e4ab/metadata/refresh",
+        "status": 403
+      },
+      {
+        "check": "key writes agent",
+        "principal": "chat",
+        "method": "PATCH",
+        "path": "/agents/82899db5-2a6b-465a-80d5-f2b25e36376b",
+        "status": 403
+      },
+      {
+        "check": "key lists MCP",
+        "principal": "agent_only",
+        "method": "GET",
+        "path": "/mcp-services",
+        "status": 403
+      },
+      {
+        "check": "key manages MCP",
+        "principal": "agent_only",
+        "method": "POST",
+        "path": "/mcp-services/2879d82b-31a4-4819-9517-bed5b1f4e4ab/metadata/refresh",
+        "status": 403
+      },
+      {
+        "check": "key writes agent",
+        "principal": "agent_only",
+        "method": "PATCH",
+        "path": "/agents/82899db5-2a6b-465a-80d5-f2b25e36376b",
+        "status": 200
+      },
+      {
+        "check": "key lists MCP",
+        "principal": "mcp_only",
+        "method": "GET",
+        "path": "/mcp-services",
+        "status": 200
+      },
+      {
+        "check": "key manages MCP",
+        "principal": "mcp_only",
+        "method": "POST",
+        "path": "/mcp-services/2879d82b-31a4-4819-9517-bed5b1f4e4ab/metadata/refresh",
+        "status": 200
+      },
+      {
+        "check": "key writes agent",
+        "principal": "mcp_only",
+        "method": "PATCH",
+        "path": "/agents/82899db5-2a6b-465a-80d5-f2b25e36376b",
+        "status": 403
+      },
+      {
+        "check": "key lists MCP",
+        "principal": "both",
+        "method": "GET",
+        "path": "/mcp-services",
+        "status": 200
+      },
+      {
+        "check": "key manages MCP",
+        "principal": "both",
+        "method": "POST",
+        "path": "/mcp-services/2879d82b-31a4-4819-9517-bed5b1f4e4ab/metadata/refresh",
+        "status": 200
+      },
+      {
+        "check": "key writes agent",
+        "principal": "both",
+        "method": "PATCH",
+        "path": "/agents/82899db5-2a6b-465a-80d5-f2b25e36376b",
+        "status": 200
+      },
+      {
+        "check": "other workspace isolates resource",
+        "principal": "outsider",
+        "method": "GET",
+        "path": "/mcp-services/2879d82b-31a4-4819-9517-bed5b1f4e4ab",
+        "status": 404
+      },
+      {
+        "check": "other workspace isolates resource",
+        "principal": "outsider",
+        "method": "GET",
+        "path": "/agents/8de019f3-619b-42cc-bbc6-a4a5fc0b54c0",
+        "status": 404
+      },
+      {
+        "check": "resource count",
+        "principal": "admin",
+        "method": "GET",
+        "path": "/mcp-services",
+        "status": 200
+      },
+      {
+        "check": "resource count",
+        "principal": "admin",
+        "method": "GET",
+        "path": "/agents",
+        "status": 200
+      },
+      {
+        "check": "approval baseline",
+        "principal": "admin",
+        "method": "GET",
+        "path": "/mcp-services/2879d82b-31a4-4819-9517-bed5b1f4e4ab/tool-approvals",
+        "status": 200
+      },
+      {
+        "check": "user edits test service",
+        "principal": "admin",
+        "method": "PUT",
+        "path": "/mcp-services/2879d82b-31a4-4819-9517-bed5b1f4e4ab",
+        "status": 200
+      },
+      {
+        "check": "user edits test agent",
+        "principal": "admin",
+        "method": "PATCH",
+        "path": "/agents/8de019f3-619b-42cc-bbc6-a4a5fc0b54c0",
+        "status": 200
+      },
+      {
+        "check": "read preserved service",
+        "principal": "admin",
+        "method": "GET",
+        "path": "/mcp-services/2879d82b-31a4-4819-9517-bed5b1f4e4ab",
+        "status": 200
+      },
+      {
+        "check": "read preserved agent",
+        "principal": "admin",
+        "method": "GET",
+        "path": "/agents/8de019f3-619b-42cc-bbc6-a4a5fc0b54c0",
+        "status": 200
+      },
+      {
+        "check": "unchanged approval settings",
+        "principal": "admin",
+        "method": "GET",
+        "path": "/mcp-services/2879d82b-31a4-4819-9517-bed5b1f4e4ab/tool-approvals",
+        "status": 200
+      },
+      {
+        "check": "resource count",
+        "principal": "admin",
+        "method": "GET",
+        "path": "/mcp-services",
+        "status": 200
+      },
+      {
+        "check": "resource count",
+        "principal": "admin",
+        "method": "GET",
+        "path": "/agents",
+        "status": 200
+      }
+    ]
+  },
+  "console": {
+    "workspace": "W1-owner",
+    "tenant_id": 2,
+    "selected_services": 1,
+    "visible_blocker": "智能体「政务本体只读导办」未就绪，需要配置以下内容：对话模型",
+    "completed_model_sessions": 0,
+    "benchmark_rounds": 0
+  },
+  "real_gateway": "未联调"
+}

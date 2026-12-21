@@ -1,0 +1,9 @@
+{
+  "mcpUrl": "",
+  "target": {"runtimeId": "", "networkId": "", "address": "", "sourceId": "c4-scene"},
+  "certificateSha256": "",
+  "releaseId": "",
+  "markerLogsClean": false,
+  "stockWeKnoraTlsAndEgress": false,
+  "onlyMedicalSource": false
+}

@@ -1,0 +1,5 @@
+# Optional W1 override for an existing WeKnora Compose installation on this Mac.
+services:
+  app:
+    environment:
+      SSRF_WHITELIST_EXTRA: "searxng,qdrant,milvus,weaviate,doris-fe,doris-be,minio,${SSRF_WHITELIST_EXTRA:-},${W1_MOCK_HOST:-host.docker.internal}"

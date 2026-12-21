@@ -1,0 +1,32 @@
+{
+  "name": "government-service-demo-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "住房公积金智能办（演示版）— 独立投屏演示前端，复用 WeKnora Embed Channel 接口，不接入 frontend/src",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --build && vite build",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --build --force",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@microsoft/fetch-event-source": "^2.0.1",
+    "pinia": "^3.0.4",
+    "tdesign-icons-vue-next": "^0.4.4",
+    "tdesign-vue-next": "^1.19.2",
+    "vue": "^3.5.34",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "@vue/tsconfig": "^0.7.0",
+    "typescript": "~5.7.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.0.5",
+    "vue-tsc": "^2.2.0"
+  }
+}

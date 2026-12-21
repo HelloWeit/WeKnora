@@ -455,7 +455,7 @@ func TestBuildMessagesWithLLMContextRegistersBoundScopeBeforeFirstModelCall(t *t
 		}},
 	}
 
-	messages := engine.buildMessagesWithLLMContext("system", "question", "session", nil, nil)
+	messages := engine.buildMessagesWithLLMContext(t.Context(), "system", "question", "session", nil, nil)
 	require.Len(t, messages, 2)
 	userContent := messages[1].Content
 	assert.Contains(t, userContent, `knowledge_base id="kb://1"`)

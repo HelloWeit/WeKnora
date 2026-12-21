@@ -1,0 +1,27 @@
+{
+  "name": "zwfw-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "test": "vitest run",
+    "typecheck": "vue-tsc --noEmit",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@microsoft/fetch-event-source": "2.0.1",
+    "pinia": "3.0.4",
+    "tdesign-icons-vue-next": "0.4.10",
+    "tdesign-vue-next": "1.20.6",
+    "vue": "3.5.41"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "5.2.4",
+    "typescript": "5.7.3",
+    "vite": "6.4.3",
+    "vitest": "3.2.7",
+    "vue-tsc": "2.2.12"
+  }
+}

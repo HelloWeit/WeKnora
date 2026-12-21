@@ -60,8 +60,9 @@ var agentHistoryThinkTagRegex = regexp.MustCompile(`(?s)<think>.*?</think>`)
 //
 // Rows are read backwards a page at a time and stop at the checkpoint or once
 // the budget is full, so a long session is never read whole. Turns are priced
-// as the engine sends them, so retainRetrievalHistory must be the run's
-// setting, and in the provider's tokens: estimates are scaled by the newest
+// after retrieval redaction and model-only MCP source reference compaction.
+// Deeper MCP replay compaction depends on the engine's live catalog, so the
+// loader conservatively budgets the detail. Estimates are scaled by the newest
 // turn's measured ContextTokenScale, which is also returned so the engine's
 // first compaction check uses the same scale. Budget and trigger must agree,
 // or turns the loader drops can sit below a trigger that never fires.
@@ -104,6 +105,7 @@ func LoadAgentHistory(
 		used         int
 		replay       = newHistoryReplay(estimator, 0, retainRetrievalHistory)
 	)
+	view := agenttools.MCPModelViewFrom(ctx)
 	replay.locale = types.LanguageFromContextOrDefault(ctx)
 	for len(rows) < agentHistoryMaxRows {
 		page, err := messageRepo.ListMessagesBySessionBeforeCursorForLLM(
@@ -122,6 +124,18 @@ func LoadAgentHistory(
 			replay.budget = tokenBudget - used
 		}
 		for _, msg := range page {
+			// Render the model's history on a separate copy of the persisted steps.
+			if view != nil && len(msg.AgentSteps) != 0 {
+				row := *msg
+				row.AgentSteps = make(types.AgentSteps, len(msg.AgentSteps))
+				for i, step := range msg.AgentSteps {
+					row.AgentSteps[i] = view.Step(step)
+				}
+				if SessionMCPHistoryView != nil {
+					SessionMCPHistoryView(&row)
+				}
+				msg = &row
+			}
 			rows = append(rows, replay.track(msg))
 		}
 		reachedStart = len(page) < agentHistoryPageSize
@@ -668,7 +682,7 @@ func toolCallOutput(tc types.ToolCall) string {
 	if tc.Result == nil {
 		return ""
 	}
-	return agenttools.CompactToolOutputForHistory(tc.Name, tc.Result)
+	return agenttools.CompactToolOutputForHistory(tc.Name, agenttools.MCPResultForModel(tc.Result))
 }
 
 // extractImageCaptionsFromMessage concatenates non-empty Caption fields from

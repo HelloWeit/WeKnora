@@ -454,11 +454,7 @@ func (e *AgentEngine) Execute(
 		imgs = imageURLs[0]
 	}
 	e.beginTurn(query, imgs, state)
-	messages := e.buildMessagesWithLLMContext(systemPrompt, query, sessionID, llmContext, imgs)
-	if e.toolRegistry != nil {
-		e.toolRegistry.RememberMCPHistory(messages)
-		e.toolRegistry.RefreshMCPTools(ctx)
-	}
+	messages := e.buildMessagesWithLLMContext(ctx, systemPrompt, query, sessionID, llmContext, imgs)
 
 	// Get tool definitions for function calling
 	tools := e.buildToolsForLLM()
@@ -800,7 +796,8 @@ loop:
 		// We execute the body in a closure so `defer span.Finish()` fires at
 		// every exit path (break/continue/next) without having to sprinkle
 		// manual finish calls throughout the many branches below.
-		outcome, iterErr := e.runReActIteration(ctx, state, &messages, tools,
+		roundCtx := agenttools.BeginMCPRound(ctx, state.RoundSteps)
+		outcome, iterErr := e.runReActIteration(roundCtx, state, &messages, tools,
 			sessionID, messageID, query, guards)
 		if iterErr != nil {
 			return state, iterErr
@@ -1395,7 +1392,7 @@ func (e *AgentEngine) runReActIteration(
 	}
 
 	state.RoundSteps = append(state.RoundSteps, step)
-	*messagesPtr = e.appendToolResults(*messagesPtr, step)
+	*messagesPtr = e.appendToolResults(*messagesPtr, agenttools.MCPModelViewFrom(ctx).Step(step))
 	*messagesPtr = e.appendToolImages(ctx, *messagesPtr, step)
 	if failedToolName != "" {
 		logger.Warnf(ctx, "[Agent][Round-%d] Repeated failed call to %q (%d attempts); "+

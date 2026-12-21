@@ -1,0 +1,1 @@
+本服务只读当前授权来源的正式发布事实。查候选用 search_handleable，指定一件事或事项的详情用 get_scene 或 get_item。查指定渠道入口用 get_handling_entry，查材料及份数用 list_materials，查一至两跳关联用 query_ontology_graph。查询材料先搜索，再用候选的 handlingPointId 查。根据工具 schema 传业务参数，固定来源由服务维护。先读 status，再读 scope、releaseId、data 和 sourceRefs。处理 actions 时仅转述已发布说明。

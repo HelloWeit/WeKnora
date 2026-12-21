@@ -1,0 +1,14 @@
+# Optional second file, selected only after the dedicated server certificate is supplied.
+services:
+  higress:
+    volumes:
+      - type: bind
+        source: ${STATE_DIR}/gateway.crt
+        target: /run/zwfw/tls.crt
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${STATE_DIR}/gateway.key
+        target: /run/zwfw/tls.key
+        read_only: true
+        bind: {create_host_path: false}

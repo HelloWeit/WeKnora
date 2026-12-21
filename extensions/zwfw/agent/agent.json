@@ -1,0 +1,19 @@
+{
+  "name": "政务本体只读导办",
+  "description": "查询已发布事项、情形、材料和办理渠道，提供只读导办。",
+  "config": {
+    "agent_mode": "smart-reasoning",
+    "agent_type": "custom",
+    "access_level": "read_only",
+    "mcp_selection_mode": "selected",
+    "mcp_services": ["__FIXED5_MCP_SERVICE_ID__"],
+    "skills_selection_mode": "none",
+    "kb_selection_mode": "none",
+    "allowed_tools": [],
+    "max_iterations": 12,
+    "memory_enabled": false,
+    "image_upload_enabled": false,
+    "audio_upload_enabled": false,
+    "web_search_enabled": false
+  }
+}

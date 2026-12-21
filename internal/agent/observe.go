@@ -1104,7 +1104,8 @@ func (e *AgentEngine) appendToolResults(
 
 	// Add tool result messages (role: "tool", following OpenAI format)
 	for _, toolCall := range step.ToolCalls {
-		resultContent := e.modelContext.ModelToolResultForTool(toolCall.Name, toolCall.Result)
+		result := agenttools.MCPResultForModel(toolCall.Result)
+		resultContent := e.modelContext.ModelToolResultForTool(toolCall.Name, result)
 
 		toolMsg := chat.Message{
 			Role:       "tool",
@@ -1178,14 +1179,80 @@ func redactHistoryKBResults(llmContext []chat.Message) []chat.Message {
 // budget is spent on what reaches the model, not on a wiki page that goes out
 // as one line.
 func HistoryAsSent(history []chat.Message, retainRetrievalHistory bool) []chat.Message {
-	if retainRetrievalHistory {
+	sent := history
+	if !retainRetrievalHistory {
+		sent = redactHistoryKBResults(history)
+	}
+	if !agenttools.MCPModelCompactionEnabled() {
+		return sent
+	}
+	var copied bool
+	for i, msg := range sent {
+		// Successful discovery emits JSON. Failed discovery is useful context
+		// and must keep its diagnostic text.
+		if msg.Role == "tool" && msg.TurnID != "" && msg.Name == agenttools.ToolDiscoverMCPTools &&
+			json.Valid([]byte(msg.Content)) {
+			if !copied && retainRetrievalHistory {
+				sent = append([]chat.Message(nil), sent...)
+				copied = true
+			}
+			sent[i].Content = "[Previous MCP directory result omitted. Use the current tool list or rediscover if needed.]"
+		}
+	}
+	return sent
+}
+
+func newestStoredTurn(history []chat.Message) string {
+	for i := len(history) - 1; i >= 0; i-- {
+		if history[i].TurnID != "" {
+			return history[i].TurnID
+		}
+	}
+	return ""
+}
+
+// compactOlderMCPHistory edits only model history with a confirmed latest
+// read-only definition. The latest completed turn and untagged live work
+// retain their details. IDs and the assistant's original arguments are not
+// rewritten, including for proxy calls.
+func compactOlderMCPHistory(history []chat.Message, newest string, readOnly map[string]bool) []chat.Message {
+	if len(readOnly) == 0 {
 		return history
 	}
-	return redactHistoryKBResults(history)
+	sent := append([]chat.Message(nil), history...)
+	turn := ""
+	calls := make(map[string]bool)
+	for i, msg := range sent {
+		if msg.TurnID == "" || msg.TurnID == newest {
+			continue
+		}
+		if msg.TurnID != turn {
+			turn = msg.TurnID
+			clear(calls)
+		}
+		for _, call := range msg.ToolCalls {
+			identity := call.Function.Name
+			if identity == agenttools.ToolCallMCPTool {
+				var args struct {
+					ToolRef string `json:"tool_ref"`
+				}
+				if json.Unmarshal([]byte(call.Function.Arguments), &args) != nil {
+					continue
+				}
+				identity = args.ToolRef
+			}
+			calls[call.ID] = readOnly[identity]
+		}
+		if msg.Role == "tool" && calls[msg.ToolCallID] {
+			sent[i].Content = agenttools.CompactHistoricalMCPResult(msg.Content)
+		}
+	}
+	return sent
 }
 
 // buildMessagesWithLLMContext builds the message array with LLM context
 func (e *AgentEngine) buildMessagesWithLLMContext(
+	ctx context.Context,
 	systemPrompt, currentQuery, sessionID string,
 	llmContext []chat.Message,
 	imageURLs []string,
@@ -1193,9 +1260,22 @@ func (e *AgentEngine) buildMessagesWithLLMContext(
 	messages := []chat.Message{
 		{Role: "system", Content: systemPrompt},
 	}
+	if e.toolRegistry != nil {
+		e.toolRegistry.RememberMCPHistory(llmContext)
+		e.toolRegistry.RefreshMCPTools(ctx)
+	}
 
 	if len(llmContext) > 0 {
 		sanitized := HistoryAsSent(llmContext, e.config.RetainRetrievalHistory)
+		if e.toolRegistry != nil && agenttools.MCPModelCompactionEnabled() {
+			newest := newestStoredTurn(sanitized)
+			for _, msg := range sanitized {
+				if msg.Role == "tool" && msg.TurnID != "" && msg.TurnID != newest {
+					sanitized = compactOlderMCPHistory(sanitized, newest, e.toolRegistry.ReadOnlyMCPHistoryTools(ctx))
+					break
+				}
+			}
+		}
 		if e.config.RetainRetrievalHistory {
 			logger.Infof(context.Background(), "Retaining full retrieval history in context (RetainRetrievalHistory=true)")
 		} else {

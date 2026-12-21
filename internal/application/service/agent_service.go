@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"os"
 	"slices"
 	"strings"
 
@@ -384,9 +385,13 @@ func (s *agentService) CreateAgentEngine(
 	s.registerSecureFormTools(ctx, toolRegistry, sessionID, config)
 	s.registerWebPageFiles(ctx, toolRegistry, config, sessionID, assistantMessageID)
 	attachmentReader := s.registerAttachmentReader(ctx, toolRegistry, config, sessionID)
-	// Advertise cached service summaries independently of @mentions. Concrete
-	// tool definitions are published after describe, before the next model request.
-	toolRegistry.PrepareMCPTools(ctx)
+	// An operator opts in by ID; the registry checks the tenant's resolved
+	// catalog and current tool policies before advertising any definitions.
+	if serviceID := strings.TrimSpace(os.Getenv("WEKNORA_MCP_DIRECT_SERVICE_ID")); serviceID != "" {
+		toolRegistry.PrepareMCPToolsDirect(ctx, serviceID)
+	} else {
+		toolRegistry.PrepareMCPTools(ctx)
+	}
 
 	// 3. Resolve knowledge base and selected document metadata
 	kbInfos, selectedDocs := s.resolveKBAndDocInfos(ctx, config, kbSnapshot)

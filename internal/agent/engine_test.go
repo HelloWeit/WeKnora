@@ -789,7 +789,7 @@ func TestHistoryAsSentFollowsTheRetainSetting(t *testing.T) {
 	require.Equal(t, "full page", HistoryAsSent(history, true)[0].Content)
 
 	engine := newTestEngine(t, &mockChat{})
-	sent := engine.buildMessagesWithLLMContext("system", "next", "s1", history, nil)
+	sent := engine.buildMessagesWithLLMContext(t.Context(), "system", "next", "s1", history, nil)
 	require.Equal(t, redacted[0].Content, sent[1].Content)
 }
 

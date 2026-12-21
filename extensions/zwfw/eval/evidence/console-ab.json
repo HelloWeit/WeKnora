@@ -1,0 +1,237 @@
+[
+  {
+    "case": "A",
+    "message": "506c122b-3238-45d2-88ed-50fc4fbcca2f",
+    "answer": "已查到材料清单。根据本体服务当前发布事实，答复如下：\n\n## 办理事项\n**就医费用报销一件事**（在“测试办理区划”，区划代码 990101，状态：已发布/可用）\n\n## 所需材料及份数\n\n| 序号 | 材料名称 | 形式 | 份数 | 是否必备 | 归属子事项 |\n|---|---|---|---|---|---|\n| 1 | 模拟材料甲 | 原件 | 1 份 | 必备 | 费用报销 |\n\n## 依据版本\n- 发布版本：**V11**\n- 数据快照：snapshot-V11\n- 数据来源：w1-synthetic-source\n- 查询时间：2026-12-04\n\n说明：以上材料清单按当前 V11 版本在测试办理区划的发布事实逐项列出，均为已发布服务内容，未作任何补齐或资格判断。如需查询该一件事的具体渠道入口或联办事项，可进一步提供。",
+    "discovery_steps": 4,
+    "handling_point": "med-scene-01",
+    "region": {
+      "code": "990101",
+      "level": "county",
+      "name": "测试办理区划"
+    },
+    "source": "w1-synthetic-source",
+    "calls": [
+      {
+        "id": "call_a4c24c0381794d74af017515",
+        "time": "2026-12-04T12:35:03.140536+00:00",
+        "method": "tools/call",
+        "tool": "search_handleable",
+        "arguments": {
+          "query": "就医费用报销一件事"
+        },
+        "sourceId": "w1-synthetic-source",
+        "releaseId": "V11",
+        "status": "ok",
+        "isError": false,
+        "traceId": "93cbd0661d0440bbba61ed52ba93e59d",
+        "candidateIds": [
+          "med-scene-01"
+        ],
+        "scope": {
+          "sourceId": "w1-synthetic-source",
+          "region": null,
+          "channel": null
+        },
+        "sourceRefs": [
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V11",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V11",
+            "objectId": "med-scene",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V11",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V11",
+            "objectId": "med-scene-01",
+            "relationId": null
+          }
+        ]
+      },
+      {
+        "id": "call_1caf1b7429d040ab80e11345",
+        "time": "2026-12-04T12:35:07.952016+00:00",
+        "method": "tools/call",
+        "tool": "list_materials",
+        "arguments": {
+          "handlingPointId": "med-scene-01"
+        },
+        "sourceId": "w1-synthetic-source",
+        "releaseId": "V11",
+        "status": "ok",
+        "isError": false,
+        "traceId": "480e698b8a5b400990791901d5497784",
+        "materials": [
+          {
+            "name": "模拟材料甲",
+            "copies": {
+              "originalCopies": 1
+            }
+          }
+        ],
+        "scope": {
+          "sourceId": "w1-synthetic-source",
+          "region": null,
+          "channel": null
+        },
+        "sourceRefs": [
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V11",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V11",
+            "objectId": "med-item-01",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V11",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V11",
+            "objectId": "med-item-01-material",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V11",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V11",
+            "objectId": "med-item-01-requirement",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V11",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V11",
+            "objectId": "med-scene-01",
+            "relationId": null
+          }
+        ]
+      }
+    ],
+    "session": "ba1b8e6d-3336-408a-ad23-5adb2b3f7bbd"
+  },
+  {
+    "case": "B",
+    "message": "1415f16a-9d3f-4353-8559-9ba24e558ea5",
+    "answer": "在「测试办理区划」办理「就医费用报销一件事」，已发布材料如下：\n\n| 所属事项 | 材料名称 | 形式 | 是否必需 | 份数 |\n|---|---|---|---|---|\n| 费用报销 | 模拟材料乙 | 原件 | 必需 | 2 份（原件）|\n\n也就是说，该一件事当前只发布了 1 项材料：**模拟材料乙，原件 2 份，必需提供**。\n\n依据版本：**发布版本 V12**（来源 w1-synthetic-source，快照 snapshot-V12）。\n办理区划：**测试办理区划**（区划代码 990101，县级），实施点状态为 active/可办（availability: ok）。\n\n说明：以上材料名称为该测试数据源中已发布的正式内容，我未自行补齐其他材料。如果你还要查办理入口或联办事项，我可以继续按这个实施点查。",
+    "discovery_steps": 5,
+    "handling_point": "med-scene-01",
+    "region": {
+      "code": "990101",
+      "level": "county",
+      "name": "测试办理区划"
+    },
+    "source": "w1-synthetic-source",
+    "calls": [
+      {
+        "id": "call_3f64ad5f4278439cbd97409d",
+        "time": "2026-12-04T12:35:48.723253+00:00",
+        "method": "tools/call",
+        "tool": "search_handleable",
+        "arguments": {
+          "limit": 10,
+          "query": "就医费用报销一件事"
+        },
+        "sourceId": "w1-synthetic-source",
+        "releaseId": "V12",
+        "status": "ok",
+        "isError": false,
+        "traceId": "1b52147fe5e34036bc8de866f7953283",
+        "candidateIds": [
+          "med-scene-01"
+        ],
+        "scope": {
+          "sourceId": "w1-synthetic-source",
+          "region": null,
+          "channel": null
+        },
+        "sourceRefs": [
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-scene",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-scene-01",
+            "relationId": null
+          }
+        ]
+      },
+      {
+        "id": "call_b48239c0515345528f9485e4",
+        "time": "2026-12-04T12:35:52.181766+00:00",
+        "method": "tools/call",
+        "tool": "list_materials",
+        "arguments": {
+          "handlingPointId": "med-scene-01"
+        },
+        "sourceId": "w1-synthetic-source",
+        "releaseId": "V12",
+        "status": "ok",
+        "isError": false,
+        "traceId": "d8937fb6d8894d99afcb47e3f12281f3",
+        "materials": [
+          {
+            "name": "模拟材料乙",
+            "copies": {
+              "originalCopies": 2
+            }
+          }
+        ],
+        "scope": {
+          "sourceId": "w1-synthetic-source",
+          "region": null,
+          "channel": null
+        },
+        "sourceRefs": [
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-item-01",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-item-01-material",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-item-01-requirement",
+            "relationId": null
+          },
+          {
+            "sourceId": "w1-synthetic-source",
+            "snapshotId": "snapshot-V12",
+            "mappingRevisionId": "test-mapping",
+            "sourceVersion": "V12",
+            "objectId": "med-scene-01",
+            "relationId": null
+          }
+        ]
+      }
+    ],
+    "session": "4d406900-413b-47ef-bcd7-3c919b03c128"
+  }
+]

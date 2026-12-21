@@ -363,3 +363,50 @@ func TestMessageCheckpointSinkWritesThroughTheSession(t *testing.T) {
 		&types.ContextCheckpoint{Summary: "sum"}))
 	assert.Equal(t, []string{"s1/a2/sum"}, repo.updates)
 }
+
+// The model history reader can receive pointers shared with the repository.
+// Applying a bound view must leave both stored tool data and the public reply intact.
+func TestLoadAgentHistoryRendersTheBoundModelViewOnACopy(t *testing.T) {
+	rows := storedTurns(1)
+	result := &types.ToolResult{Success: true, Output: "original tool reply", Data: map[string]any{"receipt": "original"}}
+	rows[1].AgentSteps = types.AgentSteps{{ToolCalls: []types.ToolCall{{ID: "call", Name: "call_mcp_tool", Result: result}}}}
+	repo := &historyRepo{rows: rows}
+	view := func(c types.ToolCall) *types.ToolResult {
+		model := *c.Result
+		model.Output = "model-only reply"
+		return &model
+	}
+	previousHistoryView := SessionMCPHistoryView
+	t.Cleanup(func() { SessionMCPHistoryView = previousHistoryView })
+	SessionMCPHistoryView = func(row *types.Message) { row.Content = "verified past entry" }
+	guard := func([]types.AgentStep) agenttools.MCPBatch { return agenttools.MCPBatch{} }
+	for _, test := range []struct {
+		ctx  context.Context
+		want string
+	}{
+		{agenttools.WithMCPRoundGuard(t.Context(), guard, view), "model-only reply"},
+		{agenttools.WithMCPRoundGuard(t.Context(), nil, view), "original tool reply"},
+	} {
+		history, _, err := LoadAgentHistory(test.ctx, repo, "s1", unlimitedBudget, true)
+		require.NoError(t, err)
+		var tool []chat.Message
+		for _, m := range history {
+			if m.Role == "tool" {
+				tool = append(tool, m)
+			}
+		}
+		require.Len(t, tool, 1)
+		require.Equal(t, "call", tool[0].ToolCallID)
+		require.Contains(t, tool[0].Content, test.want)
+		wantReply := "answer 1"
+		if test.want == "model-only reply" {
+			wantReply = "verified past entry"
+		}
+		require.Equal(t, wantReply, history[len(history)-1].Content)
+		require.Equal(t, "answer 1", rows[1].Content)
+		require.Equal(t, rows[0].Content, history[0].Content)
+		require.Same(t, result, rows[1].AgentSteps[0].ToolCalls[0].Result)
+		require.Equal(t, "original tool reply", result.Output)
+		require.Equal(t, "original", result.Data["receipt"])
+	}
+}

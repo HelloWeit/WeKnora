@@ -1,0 +1,30 @@
+# Only the gateway joins the selected ontology project network.
+services:
+  higress:
+    image: higress-registry.cn-hangzhou.cr.aliyuncs.com/higress/gateway@sha256:a82de493902012ce6b555ecb2244156f3c73824474d67549144a7efa334d0299
+    pull_policy: never
+    restart: "no"
+    user: "${LOCAL_UID}:${LOCAL_GID}"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:rw,size=64m"]
+    entrypoint: ["/usr/local/bin/envoy"]
+    command: ["--disable-hot-restart", "--concurrency", "1", "--log-level", "warn", "--component-log-level", "wasm:warn", "--log-format", "%l %n %v", "-c", "/run/zwfw/gateway.json"]
+    ports: ["127.0.0.1:${GATEWAY_PORT}:18080"]
+    networks: [ontology]
+    volumes:
+      - type: bind
+        source: ${STATE_DIR}/gateway.json
+        target: /run/zwfw/gateway.json
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ${STATE_DIR}/mcp.wasm
+        target: /opt/w1/mcp.wasm
+        read_only: true
+        bind: {create_host_path: false}
+networks:
+  ontology:
+    external: true
+    name: ${ONTOLOGY_PROJECT}_default

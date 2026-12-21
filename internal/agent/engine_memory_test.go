@@ -25,7 +25,7 @@ func TestAgentMemoryLandsInTheSystemPrompt(t *testing.T) {
 		{Role: "user", Content: "上一轮的问题"},
 		{Role: "assistant", Content: "上一轮的回答"},
 	}
-	messages := engine.buildMessagesWithLLMContext(systemPrompt, "这一轮的问题", "test-session", history, nil)
+	messages := engine.buildMessagesWithLLMContext(t.Context(), systemPrompt, "这一轮的问题", "test-session", history, nil)
 	require.NotEmpty(t, messages)
 	require.Equal(t, "system", messages[0].Role)
 	require.Contains(t, messages[0].Content, "回答请用中文")

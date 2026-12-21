@@ -1,0 +1,85 @@
+{
+  "ontology-full-review-5-database-1": {
+    "id": "sha256:29e645e20571728f22df398b9954bb6c1cefec390d99ed4e26308fc2f52d6a37",
+    "tag": "postgres:17.6-alpine",
+    "arch": "linux/arm64",
+    "digests": [
+      "postgres@sha256:ef257d85f76e48da1c64832459b59fcaba1a4dac97bf5d7450c77753542eee94"
+    ]
+  },
+  "ontology-full-review-5-governance-1": {
+    "id": "sha256:9c9c661575d9e67e24a2536776f27feadcb560a79982eae23de411b8bc9581d8",
+    "tag": "local-cmp5/governance:release-09c54465b27ce405",
+    "arch": "linux/arm64",
+    "digests": []
+  },
+  "ontology-full-review-5-migration-1": {
+    "id": "sha256:d0fa7beaa2d9ed10b589a59b3f57915da9e691e6d251afe92043c20a3c927e4f",
+    "tag": "zwfw-fixed5/ontology-migration:d0fa7beaa2d9",
+    "arch": "linux/arm64",
+    "digests": []
+  },
+  "ontology-full-review-5-runtime-1": {
+    "id": "sha256:c0886e40dd0b7db0210b037cc8ee27c8e74a30126d92df4ea071c7149e0e7b66",
+    "tag": "local-cmp5/runtime:release-09c54465b27ce405",
+    "arch": "linux/arm64",
+    "digests": [],
+    "stopped_rollback_ids": [
+      "cc948919ebfb525a7b8a51645abe52448154a150adce7f4ac9300541394509ba",
+      "8306ebe558450a8688a773a5e24e99bbc78a3268b31ee7d6d067545b4c756d28",
+      "2e00c7cc733c72810e505ff9ea20ec8779aa0ee0bdf25a5042243ed50e97507c"
+    ]
+  },
+  "ontology-full-review-5-web-1": {
+    "id": "sha256:b3c72d158358041f2e89ee906a1a99fbe336ba98eda16ef07a82cf40d0375734",
+    "tag": "local-cmp5/web:release-09c54465b27ce405",
+    "arch": "linux/arm64",
+    "digests": []
+  },
+  "zwfw-wk-5-app-1": {
+    "id": "sha256:a18e4df355e9199dfaee9e9d1559bc889f8011e08382df40b721cea120acc881",
+    "tag": "zwfw-fixed5/weknora-app:a18e4df355e9",
+    "arch": "linux/arm64",
+    "digests": [],
+    "agent": {
+      "prompt_sha256": "89cb39999b592e9116510a6553d9006ba82259f9bfb9bf75326b59d22b80c7fb",
+      "tool_policy_sha256": "c0c3e72abb51594339a9384db1a0ec3147959650e1be1edf69f6507a145208e1"
+    }
+  },
+  "zwfw-wk-5-docreader-1": {
+    "id": "sha256:995e870cc08cadd187f3a031d3bff4ced409d3295b00af7cf124111f2ed01cfe",
+    "tag": "zwfw-fixed5/weknora-docreader:995e870cc08c",
+    "arch": "linux/arm64",
+    "digests": []
+  },
+  "zwfw-wk-5-frontend-1": {
+    "id": "sha256:d7e5e88eb735f252384ce0b2f0ee187522f07fe56043870ed00a6318271b1709",
+    "tag": "zwfw-fixed5/weknora-frontend:d7e5e88eb735",
+    "arch": "linux/arm64",
+    "digests": []
+  },
+  "zwfw-wk-5-postgres-1": {
+    "id": "sha256:d9c2eb8f96749423f4d1aa369b279e8348f1b1d6e37b57b268be800f2c280174",
+    "tag": "paradedb/paradedb:v0.25.11-pg17",
+    "arch": "linux/arm64",
+    "digests": [
+      "paradedb/paradedb@sha256:78d65750f0f88a56548526201bcab9910f83b90fe929cdbf979890f3f80b0f95"
+    ]
+  },
+  "zwfw-wk-5-redis-1": {
+    "id": "sha256:755105238729ef40393b21c3e7e2fb6ee886fc504e04718a4133ca2bc1aa294a",
+    "tag": "redis:7.0-alpine",
+    "arch": "linux/arm64",
+    "digests": [
+      "redis@sha256:c9d92d840fd011c908f040592857c724ae6d877f2aba5c40ad963276507386b2"
+    ]
+  },
+  "zwfw-guide-gateway-5": {
+    "id": "sha256:ca7d4bc3425a29af190eeb8df36c384b87531b0451f86e9b695381dbe5c95680",
+    "tag": "zwfw-fixed5/higress:ca7d4bc3425a",
+    "arch": "linux/arm64",
+    "digests": [
+      "higress-registry.cn-hangzhou.cr.aliyuncs.com/higress/all-in-one@sha256:f4c603296c4ea0bb4ebc52f665b8cb576966e247a7f09d3d43518f24129c83b8"
+    ]
+  }
+}

@@ -1,0 +1,180 @@
+# W4 候选，对照 spec.matchRules 中 medical-readonly 路由的 config.tools。
+# 合并时沿用现有上游地址、固定来源头及服务级认证。使用步骤见《5 号固定联调》。
+tools:
+  - name: search_handleable
+    description: 按事项、子业务或情形的口语关键词查已发布办理点。办理地未经群众确认时省略区划。
+    args:
+      - name: query
+        description: 事项、子业务或情形的关键词
+        type: string
+        position: body
+        required: true
+      - name: regionHint
+        description: 已确认的区划全称或查询返回的完整区划代码
+        type: string
+        position: body
+        required: false
+    requestTemplate:
+      method: POST
+      url: http://fixed5-runtime.example.invalid:8081/api/runtime/facts/search-handleable
+      argsToJsonBody: true
+      headers:
+        - {key: Content-Type, value: application/json}
+        - {key: X-Ontology-Source-Id, value: __FIXED5_SOURCE_ID__}
+    responseTemplate:
+      body: '{{gjson "data"}}'
+
+  - name: get_guide_overview
+    description: 按办理点查情形树、受理条件、全部已发布线上渠道和线下窗口。网办或窗口查询可使用本概览，无需逐渠道轮询。材料明细由 list_materials 查询。
+    args:
+      - name: handlingPointId
+        description: 搜索回执中的区划办理点 ID
+        type: string
+        position: body
+        required: true
+      - name: region
+        description: 已确认的区划全称或搜索返回的完整区划代码
+        type: string
+        position: body
+        required: false
+    requestTemplate:
+      method: POST
+      url: http://fixed5-runtime.example.invalid:8081/api/runtime/facts/guide-overview
+      argsToJsonBody: true
+      headers:
+        - {key: Content-Type, value: application/json}
+        - {key: X-Ontology-Source-Id, value: __FIXED5_SOURCE_ID__}
+    responseTemplate:
+      body: '{{gjson "data"}}'
+
+  - name: get_scene
+    description: 按标准一件事查询已发布详情、区划实施和联办事项。
+    args:
+      - name: sceneId
+        description: 候选返回的标准一件事 ID，用于查询一件事详情
+        type: string
+        position: body
+        required: true
+      - name: region
+        description: 已确认的区划全称或查询返回的完整区划代码
+        type: string
+        position: body
+        required: false
+    requestTemplate:
+      method: POST
+      url: http://fixed5-runtime.example.invalid:8081/api/runtime/facts/scene
+      argsToJsonBody: true
+      headers:
+        - {key: Content-Type, value: application/json}
+        - {key: X-Ontology-Source-Id, value: __FIXED5_SOURCE_ID__}
+    responseTemplate:
+      body: '{{gjson "data"}}'
+
+  - name: get_item
+    description: 按标准事项或区划实施事项查询已发布详情和条件。
+    args:
+      - name: itemId
+        description: 事项回执中的标准事项 ID 或区划实施事项 ID
+        type: string
+        position: body
+        required: true
+      - name: region
+        description: 已确认的区划全称或查询返回的完整区划代码
+        type: string
+        position: body
+        required: false
+      - name: channel
+        description: 按需指定办理渠道
+        type: string
+        position: body
+        required: false
+        enum: [online, offline, pc, mobile, wechat, alipay]
+    requestTemplate:
+      method: POST
+      url: http://fixed5-runtime.example.invalid:8081/api/runtime/facts/item
+      argsToJsonBody: true
+      headers:
+        - {key: Content-Type, value: application/json}
+        - {key: X-Ontology-Source-Id, value: __FIXED5_SOURCE_ID__}
+    responseTemplate:
+      body: '{{gjson "data"}}'
+
+  - name: get_handling_entry
+    description: 查询指定办理点已发布的入口及状态。可按渠道筛选。
+    args:
+      - name: handlingPointId
+        description: 候选返回的区划办理点 ID
+        type: string
+        position: body
+        required: true
+      - name: channel
+        description: 可选。线下窗口用 offline，网办可指定具体渠道。
+        type: string
+        position: body
+        required: false
+        enum: [online, offline, pc, mobile, wechat, alipay]
+    requestTemplate:
+      method: POST
+      url: http://fixed5-runtime.example.invalid:8081/api/runtime/facts/handling-entry
+      argsToJsonBody: true
+      headers:
+        - {key: Content-Type, value: application/json}
+        - {key: X-Ontology-Source-Id, value: __FIXED5_SOURCE_ID__}
+    responseTemplate:
+      body: '{{gjson "data"}}'
+
+  - name: list_materials
+    description: 按已确认办理点和区划核验材料。按情形查询时同时传情形结果 ID 与发布版本。
+    args:
+      - name: handlingPointId
+        description: 当前已确认的区划办理点 ID
+        type: string
+        position: body
+        required: true
+      - name: region
+        description: 已确认的区划全称或查询返回的完整区划代码
+        type: string
+        position: body
+        required: true
+      - name: selectedOutcomeId
+        description: 已确认的发布情形结果 ID
+        type: string
+        position: body
+        required: false
+      - name: expectedReleaseId
+        description: 该情形所依据的发布版本
+        type: string
+        position: body
+        required: false
+    requestTemplate:
+      method: POST
+      url: http://fixed5-runtime.example.invalid:8081/api/runtime/facts/materials
+      argsToJsonBody: true
+      headers:
+        - {key: Content-Type, value: application/json}
+        - {key: X-Ontology-Source-Id, value: __FIXED5_SOURCE_ID__}
+    responseTemplate:
+      body: '{{gjson "data"}}'
+
+  - name: query_ontology_graph
+    description: 查已发布对象与一至两跳有向关系，用于核实联办或适用情形。
+    args:
+      - name: objectId
+        description: 用查询回执中的办理点或其他发布对象 ID
+        type: string
+        position: body
+        required: true
+      - name: depth
+        description: 关系跳数，填 1 或 2，省略时为 1
+        type: integer
+        position: body
+        required: false
+    requestTemplate:
+      method: POST
+      url: http://fixed5-runtime.example.invalid:8081/api/runtime/facts/graph
+      argsToJsonBody: true
+      headers:
+        - {key: Content-Type, value: application/json}
+        - {key: X-Ontology-Source-Id, value: __FIXED5_SOURCE_ID__}
+    responseTemplate:
+      body: '{{gjson "data"}}'

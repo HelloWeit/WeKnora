@@ -365,24 +365,30 @@ func (c *MCPCatalog) offeredTools(ctx context.Context, id string, tools []*MCPTo
 	if level != types.AssistantAccessReadOnly {
 		return func(*MCPTool) bool { return true }, nil
 	}
+	risks, err := c.toolRisks(ctx, id, tools)
+	if err != nil {
+		return nil, err
+	}
+	return func(tool *MCPTool) bool { return policy.Offered(level, risks[tool.mcpTool.Name]) }, nil
+}
+
+type mcpToolRiskReader interface {
+	ToolRisks(context.Context, uint64, string, []*types.MCPTool) (map[string]policy.Risk, error)
+}
+
+func (c *MCPCatalog) toolRisks(ctx context.Context, id string, tools []*MCPTool) (map[string]policy.Risk, error) {
 	definitions := make([]*types.MCPTool, 0, len(tools))
 	for _, tool := range tools {
 		definitions = append(definitions, tool.mcpTool)
 	}
-	risks := make(map[string]policy.Risk, len(tools))
-	if ranker, ok := c.gate.(interface {
-		ToolRisks(context.Context, uint64, string, []*types.MCPTool) (map[string]policy.Risk, error)
-	}); ok {
-		var err error
-		if risks, err = ranker.ToolRisks(ctx, c.tenantID, id, definitions); err != nil {
-			return nil, err
-		}
-	} else {
-		for _, definition := range definitions {
-			risks[definition.Name] = approval.DeclaredRisk(definition)
-		}
+	if ranker, ok := c.gate.(mcpToolRiskReader); ok {
+		return ranker.ToolRisks(ctx, c.tenantID, id, definitions)
 	}
-	return func(tool *MCPTool) bool { return policy.Offered(level, risks[tool.mcpTool.Name]) }, nil
+	risks := make(map[string]policy.Risk, len(tools))
+	for _, definition := range definitions {
+		risks[definition.Name] = approval.DeclaredRisk(definition)
+	}
+	return risks, nil
 }
 
 func (c *MCPCatalog) checkEnabled(ctx context.Context, tool *MCPTool) error {
@@ -951,6 +957,9 @@ func (t *MCPCallTool) resolve(ctx context.Context, raw json.RawMessage) (*MCPToo
 				return nil, nil, err
 			}
 			if !t.catalog.knownCallableRef(ref) {
+				if t.isDirectlyOffered(tool, ref) {
+					return tool.forRegisteredCall(tool.Name(), true), args, nil
+				}
 				return nil, nil, fmt.Errorf(
 					"tool schema has not been described; use discover_mcp_tools(mode=\"describe\", "+
 						"server_id=%q, tool_name=%q) before calling",
@@ -961,6 +970,14 @@ func (t *MCPCallTool) resolve(ctx context.Context, raw json.RawMessage) (*MCPToo
 		}
 	}
 	return nil, nil, fmt.Errorf("MCP tool is no longer available or enabled; rediscover its definition")
+}
+
+func (t *MCPCallTool) isDirectlyOffered(tool *MCPTool, ref string) bool {
+	if t.registry == nil {
+		return false
+	}
+	current, ok := t.registry.tools[mcpRegisteredName(tool)].(*MCPRegisteredTool)
+	return ok && current.directReadOnly && current.ref == ref
 }
 
 // Execute revalidates the catalog target and runs the shared execution pipeline.
@@ -1005,7 +1022,7 @@ func (r *ToolRegistry) MCPCallTarget(ctx context.Context, name string, raw json.
 		return nil
 	}
 	tool := proxy.catalog.cachedTool(ref)
-	if tool == nil || !proxy.catalog.knownCallableRef(ref) {
+	if tool == nil || !(proxy.catalog.knownCallableRef(ref) || proxy.isDirectlyOffered(tool, ref)) {
 		// Listing caches the target, but presentation must stay on call_mcp_tool
 		// until describe has returned this exact schema reference.
 		return nil
